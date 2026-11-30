@@ -1,0 +1,110 @@
+
+Assignment 2
+
+
+Exercise 1: Using fork() in C
+
+
+The program calls fork() to create a new process. The process that calls
+fork() is the parent process, and the new process is the child process
+
+The return value of fork() is 
+ 0 means that the code is running in the child process
+ greater than zero  value means that the code is running in the parent process
+
+ -1 means that process creation failed
+
+getpid() returns the process ID of the process that calls it. Therefore,
+both the parent and child print their own PID
+
+
+Exercise 2: Starting Processes in the Background
+
+Commands:
+    sleep 300 &
+    jobs
+
+sleep 300 waits for 300 seconds, jobs lists the background jobs started
+from the current shell. The shell display a job number and its PID.
+
+Exercise 3: Stopping Processes
+
+ 
+1. `ps aux | grep sleep`
+
+This command is used to search for the sleep process and find its Process ID (PID). The `ps aux` command displays the running processes, and `grep sleep` searches for the process that has the word sleep in its name.
+
+2. `kill <PID>`
+
+This command is used to stop the sleep process. We replace `<PID>` with the actual process ID that we found in the previous step.
+
+3. `ps aux | grep sleep`
+
+We run the command again to check if the sleep process has stopped. If the process was successfully terminated, it should no longer appear in the results 
+
+Exercise 4: Pausing and Resuming a Process 
+
+
+
+1. `kill -STOP <PID>`
+
+This command is used to pause a running process temporarily. The process will stop executing, but it will not be terminated. We replace `<PID>` with the actual process ID.
+
+2. `kill -CONT <PID>`
+
+This command is used to resume the paused process and allow it to continue running from where it stopped. We use the same PID of the process.
+
+The Difference
+
+`STOP` pauses the process temporarily, while `CONT` allows the process to continue running again.
+
+
+
+Exercise 5: Role of the Linker
+
+
+In this exercise, we create two separate C files to understand how the Linker works.
+
+1. File 1 (file1.c):
+
+This file contains a function called `hello()`. The function prints the message "Hello from file1!" on the screen.
+
+2. File 2 (file2.c):
+
+This file contains the `main()` function. It declares the `hello()` function and calls it inside `main()` to execute the code written in the first file.
+
+3.Compile and Link:
+
+`gcc file1.c file2.c -o output_program`
+
+This command compiles both C files and links them together into one executable program called `output_program`.
+
+4. Run the Program:
+
+`./output_program`
+
+This command runs the program and displays the output
+
+`Hello from file1!`
+
+
+
+The Linker connects different code files together so they can work as one program.
+
+Exercise 6: Role of the Loader
+
+
+In this exercise, we create a simple C program that prints a message on the screen. After compiling it, we use `ldd` to check which libraries the program needs.
+
+The Loader loads the program and its required libraries into memory so it can run successfully.
+
+
+What is the job of the Linker?
+
+The Linker combines different code files together to create one executable program. It connects the functions between the files so they can work together.
+
+
+What is the job of the Loader?
+
+
+The Loader loads the program and the libraries it needs into memory, so the program can start and run.
